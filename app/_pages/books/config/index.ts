@@ -1,0 +1,1 @@
+export {dataSource} from '@/app/_pages/books/config/book-data'

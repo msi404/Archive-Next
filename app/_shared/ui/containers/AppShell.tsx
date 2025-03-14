@@ -1,11 +1,13 @@
 'use client'
-import { useState, type ReactNode,  type FC, type CSSProperties } from 'react'
-import { Layout, Menu, theme } from 'antd'
-import {items} from '@/app/_shared/config/sidebar.constants'
+import { useState, type ReactNode, type FC, type CSSProperties } from 'react'
+import { useMounted } from '@mantine/hooks'
+import type { MenuProps } from 'antd'
+import {LogoutOutlined, UserOutlined} from '@ant-design/icons'
+import { Layout, Menu, Avatar, Dropdown, Typography, Space } from 'antd'
+import { Show } from '@/app/_shared/ui'
+import { items } from '@/app/_shared/config/sidebar.constants'
 import { TatweerLogo } from '@/app/_shared/ui/TatweerLogo'
-import React from 'react';
-
-const { Header, Sider, Footer, Content } = Layout
+const { Header, Sider, Content } = Layout
 
 const siderStyle: CSSProperties = {
 	overflow: 'auto',
@@ -15,27 +17,76 @@ const siderStyle: CSSProperties = {
 	top: 0,
 	bottom: 0,
 	scrollbarWidth: 'thin',
-	scrollbarGutter: 'stable',
- };
- 
-export const AppShell: FC<{children: ReactNode}> = ({children}) =>
-{
-	const [collapsed, setCollapsed] = useState(false);
-	const { token: { colorBgContainer } } = theme.useToken()
+	scrollbarGutter: 'stable'
+}
+
+const userItems: MenuProps['items'] = [
+	{
+		label: (
+			<Space>
+				<UserOutlined/>
+				<Typography>
+					 الملف الشخصي
+				</Typography>
+			</Space>
+		),
+		key: '0'
+	},
+	{
+		type: 'divider'
+	},
+	{
+		label: (
+			<Space>
+				<LogoutOutlined/>
+				<Typography>
+					تسجيل الخروج
+				</Typography>
+			</Space>
+		),
+		key: '1'
+	},
+]
+
+export const AppShell: FC<{ children: ReactNode }> = ({ children }) => {
+	const mounted = useMounted()
+	const [collapsed, setCollapsed] = useState(false)
 	return (
-		<Layout style={{minHeight: '100vh'}}>
-			<Sider style={siderStyle} collapsible collapsed={collapsed} onCollapse={(value) => setCollapsed(value)}>
+		<Layout>
+			<Header dir="ltr" style={{ display: 'flex', alignItems: 'center' }}>
 				<TatweerLogo />
-				<Menu theme='dark' defaultSelectedKeys={ [ '1' ] } mode='inline' items={items} />
-			</Sider>
+				<Dropdown
+					className="hover:cursor-pointer"
+					menu={{ items: userItems }}
+					trigger={['click']}
+				>
+					<Avatar style={{ backgroundColor: '#87d068' }} size={50}>
+						المحرر
+					</Avatar>
+				</Dropdown>
+			</Header>
 			<Layout>
-				<Header style={ { padding: 0, background: colorBgContainer } } />
-				<Content style={{ margin: '24px 16px 0', overflow: 'initial' }}>
-				{children}
-				</Content>
-				<Footer style={{ textAlign: 'center' }}>
-          Ant Design ©{new Date().getFullYear()} Created by Ant UED
-        </Footer>
+				<Sider
+					style={siderStyle}
+					collapsible
+					collapsed={collapsed}
+					onCollapse={(value) => setCollapsed(value)}
+				>
+					<Menu
+						mode="inline"
+						defaultSelectedKeys={['1']}
+						style={{ height: '100%', borderRight: 0 }}
+						theme="dark"
+						items={items}
+					/>
+				</Sider>
+				<Show when={mounted}>
+					<Layout style={{ padding: '0 24px 24px' }}>
+						<Content style={{ margin: '24px 16px 0', overflow: 'initial' }}>
+							{children}
+						</Content>
+					</Layout>
+				</Show>
 			</Layout>
 		</Layout>
 	)

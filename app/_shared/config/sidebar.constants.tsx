@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link'
 import type { MenuProps } from 'antd'
 import {
 	HomeOutlined,
@@ -26,10 +27,10 @@ import {
  }
  
 export const items: MenuItem[] = [
-	getItem('الرئيسية', '1', <HomeOutlined />),
-	getItem('السلة', '2', <ShoppingCartOutlined />),
-	getItem('الكتب', '3', <BookOutlined />),
-	getItem('المشاركة معي', '4', <ShareAltOutlined />),
-	getItem('الكتب المرسلة', '5', <SendOutlined />),
-	getItem('المستخدمين', '6', <UserOutlined />),
+	getItem(<Link href='/'>الرئيسية</Link>, '1', <HomeOutlined />),
+	getItem(<Link href='/cart'>السلة</Link>, '2', <ShoppingCartOutlined />),
+	getItem(<Link href='/books'>الكتب</Link>, '3', <BookOutlined />),
+	getItem(<Link href='/shared-with-me'>المشاركة معي</Link>, '4', <ShareAltOutlined />),
+	getItem(<Link href='/sent-books'>الكتب المرسلة</Link>, '5', <SendOutlined />),
+	getItem(<Link href='/users'>المستخدمين</Link>, '6', <UserOutlined />),
  ];

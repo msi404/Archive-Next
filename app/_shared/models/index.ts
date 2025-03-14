@@ -1,0 +1,1 @@
+export {useSearchTable} from '@/app/_shared/models/use-search-table'

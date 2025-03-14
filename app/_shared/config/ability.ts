@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { AbilityBuilder, MongoAbility, createMongoAbility } from "@casl/ability";
-import { type User } from "@/app/_auth/auth-rbac";
+// import { type User } from "@/app/_auth/auth-rbac";
 
 // Define actions & subjects
 export type Actions = "manage" | "create" | "read" | "update" | "delete";
@@ -19,7 +20,7 @@ export type Subjects =
 
 export type AppAbility = MongoAbility<[Actions, Subjects]>;
 
-export const defineAbilitiesFor = (user: User) => {
+export const defineAbilitiesFor = (user: any) => {
   const { can, cannot, build } = new AbilityBuilder<AppAbility>(createMongoAbility);
 
   if (user.role === 104) {

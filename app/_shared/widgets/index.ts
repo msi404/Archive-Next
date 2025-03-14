@@ -1,0 +1,1 @@
+export {Table} from '@/app/_shared/widgets/table'

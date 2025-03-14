@@ -25,6 +25,7 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/_config/openapi-config.cjs"],
+  "typeRoots": ["./app/_types", "./node_modules/@types"],
+  "include": ["global.d.ts","next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/_config/openapi-config.cjs"],
   "exclude": ["node_modules", "public/sw.js"]
 }
