@@ -1,16 +1,20 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Noto_Kufi_Arabic } from 'next/font/google';
+import { Providers } from '@/app/_shared/providers'
+import {AppShell} from '@/app/_shared/ui'
+import '@ant-design/v5-patch-for-react-19';
 import './_shared/styles/globals.css'
 
-const geistSans = Geist({
-	variable: '--font-geist-sans',
+const inter = Inter({
+	variable: '--font-inter',
 	subsets: ['latin']
-})
-
-const geistMono = Geist_Mono({
-	variable: '--font-geist-mono',
-	subsets: ['latin']
-})
+ });
+ 
+ const noto = Noto_Kufi_Arabic({
+	variable: '--font-noto',
+	subsets: ['arabic']
+ });
+ 
 
 const APP_NAME = 'Observer Election System'
 const APP_DEFAULT_TITLE = 'Observer Election System'
@@ -18,56 +22,57 @@ const APP_TITLE_TEMPLATE = '%s - Observer Election System'
 const APP_DESCRIPTION = 'Observer Election System'
 
 export const metadata: Metadata = {
-  applicationName: APP_NAME,
-  title: {
-    default: APP_DEFAULT_TITLE,
-    template: APP_TITLE_TEMPLATE
-  },
-  description: APP_DESCRIPTION,
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'default',
-    title: APP_DEFAULT_TITLE
-  },
-  formatDetection: {
-    telephone: false
-  },
-  openGraph: {
-    type: 'website',
-    siteName: APP_NAME,
-    title: {
-      default: APP_DEFAULT_TITLE,
-      template: APP_TITLE_TEMPLATE
-    },
-    description: APP_DESCRIPTION
-  },
-  twitter: {
-    card: 'summary',
-    title: {
-      default: APP_DEFAULT_TITLE,
-      template: APP_TITLE_TEMPLATE
-    },
-    description: APP_DESCRIPTION
-  },
-  generator: 'Next.js',
-  manifest: '/manifest.json',
-  keywords: ['nextjs', 'next14', 'pwa', 'next-pwa'],
-  authors: [
-    {
-      name: 'Ismail Salah',
-      url: 'www.linkedin.com/in/ismail-junior-60b876247'
-    }
-  ],
-  icons: [
-    { rel: 'apple-touch-icon', url: 'icons/maskable_icon_x512.png' },
-    { rel: 'icon', url: 'icons/maskable_icon_x512.png' },
-    { rel: 'icon', url: 'icons/maskable_icon_x192.png' }
-  ]
-};
+	applicationName: APP_NAME,
+	title: {
+		default: APP_DEFAULT_TITLE,
+		template: APP_TITLE_TEMPLATE
+	},
+	description: APP_DESCRIPTION,
+	appleWebApp: {
+		capable: true,
+		statusBarStyle: 'default',
+		title: APP_DEFAULT_TITLE
+	},
+	formatDetection: {
+		telephone: false
+	},
+	openGraph: {
+		type: 'website',
+		siteName: APP_NAME,
+		title: {
+			default: APP_DEFAULT_TITLE,
+			template: APP_TITLE_TEMPLATE
+		},
+		description: APP_DESCRIPTION
+	},
+	twitter: {
+		card: 'summary',
+		title: {
+			default: APP_DEFAULT_TITLE,
+			template: APP_TITLE_TEMPLATE
+		},
+		description: APP_DESCRIPTION
+	},
+	generator: 'Next.js',
+	manifest: '/manifest.json',
+	keywords: ['nextjs', 'next14', 'pwa'],
+	authors: [
+		{
+			name: 'Ismail Salah',
+			url: 'www.linkedin.com/in/ismail-junior-60b876247'
+		}
+	],
+	icons: [
+		{ rel: 'apple-touch-icon', url: 'icons/maskable_icon_x512.png' },
+		{ rel: 'icon', url: 'icons/maskable_icon_x512.png' },
+		{ rel: 'icon', url: 'icons/maskable_icon_x192.png' }
+	]
+}
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF'
-};
+	themeColor: '#FFFFFF'
+}
+console.log('Applied Fonts:', inter.className, noto.className);
 
 export default function RootLayout({
 	children
@@ -75,11 +80,13 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<html lang="en">
-			<body
-				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-			>
-				{children}
+		<html lang="ar">
+	<body>
+				<Providers>
+					<AppShell>
+					<main>{children}</main>
+					</AppShell>
+				</Providers>
 			</body>
 		</html>
 	)

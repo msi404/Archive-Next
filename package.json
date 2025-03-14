@@ -10,20 +10,24 @@
     "lint": "next lint",
     "prepare": "husky",
     "generate-api": "npx @rtk-query/codegen-openapi ./app/_config/openapi-config.cjs"
-
   },
   "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@ant-design/nextjs-registry": "^1.0.2",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
     "@casl/ability": "^6.7.3",
     "@casl/react": "^5.0.0",
     "@mantine/core": "^7.17.1",
     "@mantine/hooks": "^7.17.1",
+    "@radix-ui/react-direction": "^1.1.0",
     "@reduxjs/toolkit": "^2.6.1",
     "@serwist/next": "^9.0.12",
     "@serwist/precaching": "^9.0.12",
     "@serwist/sw": "^9.0.12",
+    "antd": "^5.24.3",
     "avvvatars-react": "^0.4.2",
+    "clsx": "^2.1.1",
     "formik": "^2.4.6",
-    "lucide-react": "^0.479.0",
     "motion": "^12.5.0",
     "next": "15.2.2",
     "nuqs": "^2.4.1",
@@ -33,6 +37,7 @@
     "react-page-tracker": "^0.3.1",
     "react-photo-view": "^1.2.7",
     "react-redux": "^9.2.0",
+    "tailwind-merge": "^3.0.2",
     "yup": "^1.6.1"
   },
   "devDependencies": {

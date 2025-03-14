@@ -25,7 +25,6 @@ const serwist = new Serwist({
     entries: [
       {
 			 url: "/~offline",
-			//@ts-expect-error
         matcher({ request }) {
           return request.destination === "document";
         },
