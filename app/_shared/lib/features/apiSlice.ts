@@ -2,12 +2,11 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import {type RootState} from '@/app/_shared/lib/store'
 
 export const baseURL = process.env.NEXT_PUBLIC_BASE_URL
-export const baseApi = baseURL + '/api/'
 
 export const tatweerApi = createApi( {
 	reducerPath: 'tatweerApi',
 	baseQuery: fetchBaseQuery( {
-		baseUrl: baseApi,
+		baseUrl: baseURL,
 		prepareHeaders: ( headers, { getState } ) =>
 		{
 			const token = ( getState() as RootState ).auth.token

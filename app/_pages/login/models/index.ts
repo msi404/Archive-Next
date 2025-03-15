@@ -1,0 +1,1 @@
+export {useLogin} from '@/app/_pages/login/models/use-login'

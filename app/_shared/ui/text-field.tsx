@@ -1,27 +1,31 @@
-'use client';
-import {type FC} from 'react'
-import { useField } from 'formik';
-import {Input, Typography, Flex} from 'antd'
+'use client'
+import { type FC } from 'react'
+import { useField } from 'formik'
+import { Input, Typography, Flex } from 'antd'
 
 interface TextFieldProps {
-   label: string;
-	name: string;
-	type?: string;
-	placeholder?: string;
- }
+	label: string
+	name: string
+	type?: string
+	placeholder?: string
+}
 
-export const TextField: FC<TextFieldProps> = ({label, name, type = 'text', placeholder}) =>
-{
-	const [ field, meta ] = useField( name )
+export const TextField: FC<TextFieldProps> = ({
+	label,
+	name,
+	type = 'text',
+	placeholder
+}) => {
+	const [field, meta] = useField(name)
 	return (
 		<Flex vertical gap={10}>
-			<Typography.Text>{ label }</Typography.Text>
-			<Input 
-        {...field} 
-        type={type} 
-        status={meta.touched && meta.error ? 'error' : ''} 
-        placeholder={meta.error || placeholder} 
-      />
+			<Typography.Text>{label}</Typography.Text>
+			<Input
+				{...field}
+				type={type}
+				status={meta.touched && meta.error ? 'error' : ''}
+				placeholder={meta.error || placeholder}
+			/>
 		</Flex>
 	)
 }

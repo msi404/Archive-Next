@@ -1,0 +1,1 @@
+export {loginValidationSchema} from '@/app/_pages/login/models/validation/login.valitation'

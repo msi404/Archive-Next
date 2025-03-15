@@ -1,29 +1,13 @@
 import { type RootState } from '@/app/_shared/lib/store'
-// import { type User } from '@/app/_auth/auth-rbac'
 import { createSlice } from '@reduxjs/toolkit'
-// import { authApi } from '@/app/_shared/lib/features/authSlice'
+import {archiveApi} from '@/app/_shared/api'
 
 const userState = {
 	id: null,
-	phone: null,
-	pollingCenter: null,
-	profileImg: null,
-	totalPosts: null,
-	updatedAt: null,
-	username: null,
-	candidateListSerial: null,
-	candidateSerial: null,
-	coverImg: null,
-	createdAt: null,
-	dateOfBirth: null,
-	deletedAt: null,
-	electoralEntity: null,
 	email: null,
-	gov: null,
 	role: null,
 	name: null,
 	token: null,
-	gender: null
 }
 
 let initialState = userState
@@ -56,17 +40,17 @@ export const authSlice = createSlice({
 			Object.assign(state, userState)
 		}
 	},
-	// extraReducers: (builder) => {
-	// 	builder.addMatcher(
-	// 		authApi.endpoints.login.matchFulfilled,
-	// 		(state, { payload }) => {
-	// 			if (typeof window !== 'undefined') {
-	// 				localStorage.setItem('user', JSON.stringify(payload.data))
-	// 			}
-	// 			Object.assign(state, payload.data)
-	// 		}
-	// 	)
-	// }
+	extraReducers: (builder) => {
+		builder.addMatcher(
+			archiveApi.endpoints.postApiAuthLogin.matchFulfilled,
+			(state, { payload }) => {
+				if (typeof window !== 'undefined') {
+					localStorage.setItem('user', JSON.stringify(payload.result))
+				}
+				Object.assign(state, payload.result)
+			}
+		)
+	}
 })
 
 export const selectToken = (state: RootState) => state.auth.token

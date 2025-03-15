@@ -1,7 +1,7 @@
 {
-  "id": "iraqi-observer",
-  "name": "Observer",
-  "short_name": "Observer",
+  "id": "iraqi-archive",
+  "name": "Archive",
+  "short_name": "Archive",
   "icons": [
       {
         "src": "icons/icon-192x192.png",

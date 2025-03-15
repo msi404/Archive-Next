@@ -4,18 +4,18 @@
 + ✅ **Typescript**
 + ✅ **Redux state mangement** 
 + ✅ **Redux Query**
-+ ✅ **Shadcn ui**
-+ ✅ **Storybook**
++ ✅ **Mantine Hooks**
++ ✅ **Ant Design**
 + ✅ **Husky**
 + ✅ **Github Actions**
-+ ✅ **Zod validation**
-+ ✅ **React-hook-form**
++ ✅ **Yup validation**
++ ✅ **Formik**
 + ✅ **Motion**
 + ✅ **Tailwindcss**
-+ ✅ **Lucide icons**
-+ ✅ **Tiptap editor**
-+ ✅ **Tanstack Table**
++ ✅ **Ant design icons**
 + ✅ **Serwist PWA**
++ ✅ **Feature-Sliced-Design architecture**
++ ✅ **OpenApi generator**
 + ✅ **Casl based authorization system**
 + ✅ **JWT based authentication system**
 

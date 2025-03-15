@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "next lint",
     "prepare": "husky",
-    "generate-api": "npx @rtk-query/codegen-openapi ./app/_config/openapi-config.cjs"
+    "generate-api": "npx @rtk-query/codegen-openapi ./app/_shared/config/openapi-config.cjs"
   },
   "dependencies": {
     "@ant-design/icons": "^5.6.1",

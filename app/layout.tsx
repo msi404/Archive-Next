@@ -14,10 +14,10 @@ const noto = Noto_Kufi_Arabic({
 	subsets: ['arabic']
 })
 
-const APP_NAME = 'Observer Election System'
-const APP_DEFAULT_TITLE = 'Observer Election System'
-const APP_TITLE_TEMPLATE = '%s - Observer Election System'
-const APP_DESCRIPTION = 'Observer Election System'
+const APP_NAME = 'Archive System'
+const APP_DEFAULT_TITLE = 'Archive System'
+const APP_TITLE_TEMPLATE = '%s - Archive Election System'
+const APP_DESCRIPTION = 'Archive System'
 
 export const metadata: Metadata = {
 	applicationName: APP_NAME,

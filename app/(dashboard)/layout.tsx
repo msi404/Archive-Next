@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Protected } from '@/app/_shared/ui'
 import { DashboardShell } from '@/app/_shared/ui'
 import '../_shared/styles/globals.css'
 
@@ -13,8 +14,10 @@ export default async function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<DashboardShell>
-			<section>{children}</section>
-		</DashboardShell>
+		<Protected>
+			<DashboardShell>
+				<section>{children}</section>
+			</DashboardShell>
+		</Protected>
 	)
 }

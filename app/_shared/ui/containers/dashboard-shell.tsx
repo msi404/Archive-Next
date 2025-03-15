@@ -1,9 +1,19 @@
 'use client'
 import { useState, type ReactNode, type FC, type CSSProperties } from 'react'
+import { useDispatch } from 'react-redux'
 import { useMounted } from '@mantine/hooks'
+import { logout } from '@/app/_shared/lib/features/authSlice'
 import type { MenuProps } from 'antd'
-import {LogoutOutlined, UserOutlined} from '@ant-design/icons'
-import { Layout, Menu, Avatar, Dropdown, Typography, Space } from 'antd'
+import { LogoutOutlined, UserOutlined } from '@ant-design/icons'
+import {
+	Layout,
+	Menu,
+	Avatar,
+	Dropdown,
+	Typography,
+	Space,
+	App
+} from 'antd'
 import { Show } from '@/app/_shared/ui'
 import { items } from '@/app/_shared/config/sidebar.constants'
 import { TatweerLogo } from '@/app/_shared/ui/TatweerLogo'
@@ -20,37 +30,42 @@ const siderStyle: CSSProperties = {
 	scrollbarGutter: 'stable'
 }
 
-const userItems: MenuProps['items'] = [
-	{
-		label: (
-			<Space>
-				<UserOutlined/>
-				<Typography>
-					 الملف الشخصي
-				</Typography>
-			</Space>
-		),
-		key: '0'
-	},
-	{
-		type: 'divider'
-	},
-	{
-		label: (
-			<Space>
-				<LogoutOutlined/>
-				<Typography>
-					تسجيل الخروج
-				</Typography>
-			</Space>
-		),
-		key: '1'
-	},
-]
-
-export const DashboardShell: FC<{ children: ReactNode }> = ({ children }) => {
+export const DashboardShell: FC<{ children: ReactNode; }> = ( { children } ) =>
+{
+	const {message} = App.useApp()
+	const dispatch = useDispatch()
 	const mounted = useMounted()
-	const [collapsed, setCollapsed] = useState(false)
+	const [ collapsed, setCollapsed ] = useState( false )
+	
+	const onLogout = () => {
+		dispatch(logout())
+		message.success('تم تسجيل الخروج بنجاح')
+	}
+	
+	const userItems: MenuProps['items'] = [
+		{
+			label: (
+				<Space>
+					<UserOutlined />
+					<Typography>الملف الشخصي</Typography>
+				</Space>
+			),
+			key: '0'
+		},
+		{
+			type: 'divider'
+		},
+		{
+			label: (
+				<Space>
+					<LogoutOutlined />
+					<Typography>تسجيل الخروج</Typography>
+				</Space>
+			),
+			key: '1',
+			onClick: onLogout
+		}
+	]
 	return (
 		<Layout>
 			<Header dir="ltr" style={{ display: 'flex', alignItems: 'center' }}>
