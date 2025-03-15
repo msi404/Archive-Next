@@ -1,7 +1,8 @@
 import type { TableColumnsType } from 'antd'
 
 
-declare global {
+declare global
+{
 	type DataType = 
 	{
 		key: React.Key

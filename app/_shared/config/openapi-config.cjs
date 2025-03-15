@@ -6,7 +6,6 @@ const config = {
 	outputFile: '../_services/observerApi.ts',
 	exportName: 'observerApi',
 	hooks: {queries: true, lazyQueries: true, mutations: true},
-	
  };
  
  module.exports = config;

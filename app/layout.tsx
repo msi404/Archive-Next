@@ -1,20 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Noto_Kufi_Arabic } from 'next/font/google';
+import { Inter, Noto_Kufi_Arabic } from 'next/font/google'
 import { Providers } from '@/app/_shared/providers'
-import {AppShell} from '@/app/_shared/ui'
-import '@ant-design/v5-patch-for-react-19';
+import '@ant-design/v5-patch-for-react-19'
 import './_shared/styles/globals.css'
 
 const inter = Inter({
 	variable: '--font-inter',
 	subsets: ['latin']
- });
- 
- const noto = Noto_Kufi_Arabic({
+})
+
+const noto = Noto_Kufi_Arabic({
 	variable: '--font-noto',
 	subsets: ['arabic']
- });
- 
+})
 
 const APP_NAME = 'Observer Election System'
 const APP_DEFAULT_TITLE = 'Observer Election System'
@@ -72,7 +70,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
 	themeColor: '#FFFFFF'
 }
-console.log('Applied Fonts:', inter.className, noto.className);
+console.log('Applied Fonts:', inter.className, noto.className)
 
 export default function RootLayout({
 	children
@@ -81,11 +79,9 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="ar">
-	<body>
+			<body>
 				<Providers>
-					<AppShell>
-					<main>{children}</main>
-					</AppShell>
+						<main>{children}</main>
 				</Providers>
 			</body>
 		</html>

@@ -5,7 +5,7 @@ import {
 	DeleteOutlined,
 	EditOutlined
 } from '@ant-design/icons'
-import { Space } from 'antd'
+import { Space, Popconfirm } from 'antd'
 import { useSearchTable } from '@/app/_shared/models'
 
 export const useBooksColumns = () => {
@@ -129,7 +129,13 @@ export const useBooksColumns = () => {
 			width: 100,
 			render: () => (
 				<Space>
-					<DeleteOutlined style={{ fontSize: '20px', color: '#f54b42' }} />
+					<Popconfirm
+						title="هل انت متأكد من الحذف؟"
+						cancelText="الغاء"
+						okText="نعم"
+					>
+						<DeleteOutlined style={{ fontSize: '20px', color: '#f54b42' }} />
+					</Popconfirm>
 					<EditOutlined style={{ fontSize: '20px', color: '#545252' }} />
 					<ShareAltOutlined style={{ fontSize: '20px', color: '#4287f5' }} />
 				</Space>

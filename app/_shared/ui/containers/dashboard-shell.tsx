@@ -48,7 +48,7 @@ const userItems: MenuProps['items'] = [
 	},
 ]
 
-export const AppShell: FC<{ children: ReactNode }> = ({ children }) => {
+export const DashboardShell: FC<{ children: ReactNode }> = ({ children }) => {
 	const mounted = useMounted()
 	const [collapsed, setCollapsed] = useState(false)
 	return (
