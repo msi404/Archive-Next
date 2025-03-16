@@ -13,23 +13,24 @@ const initialValues: PostApiAuthLoginApiArg = {
 export const useLogin = () =>
 {
 	const {message} = App.useApp()
-	const [ login ] = usePostApiAuthLoginMutation()
+	const [ login, {isLoading} ] = usePostApiAuthLoginMutation()
 	
 	const onSubmit = async ( values: PostApiAuthLoginApiArg ) =>
 	{
 		try
 		{
-			await login( values )
+			await login( values ).unwrap()
 			message.success('تم تسجيل الدخول بنجاح')
 		} catch ( error )
 		{
 			console.error( error )
-			message.error('خطأ في تسجيل الدخول، حول مرة اخرى.')
+			message.error('البريد الالكتروني او كلمة المرور غير صحيحة.')
 		}
 	}
 
 	return {
 		onSubmit,
-		initialValues
+		initialValues,
+		isLoading
 	}
 }

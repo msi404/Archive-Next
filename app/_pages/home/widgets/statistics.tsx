@@ -1,4 +1,7 @@
-import { Fragment } from 'react'
+'use client'
+import { Fragment } from 'react';
+import {useMediaQuery} from 'react-responsive'
+import {useGetApiDashboardQuery} from '@/app/_shared/api'
 import {
 	BookOutlined,
 	FolderOpenOutlined,
@@ -6,45 +9,47 @@ import {
 } from '@ant-design/icons'
 import { Card, Col, Row, Statistic } from 'antd'
 
-export const Statistics = () => {
+export const Statistics = () =>
+{
+	const isDesktopOrLaptop = useMediaQuery( { query: '(min-width: 1224px)' } )
+	const isTabletOrMobile = useMediaQuery( { query: '(max-width: 1224px)' } )
+	const cardWidth = isDesktopOrLaptop ? 6 : isTabletOrMobile ? 20 : 10;
+	const cardMargin = isTabletOrMobile ? 10 : 0
+	const {data, isLoading} = useGetApiDashboardQuery()
 	return (
 		<Fragment>
 			<Row gutter={16} className="mb-5">
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='الكتب الكلية' loading={isLoading} variant="borderless">
 						<Statistic
-							title="الكتب الكلية"
-							value={108}
+							value={data?.result?.documents}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<BookOutlined />}
 						/>
 					</Card>
 				</Col>
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='المرفقات الكلية' loading={isLoading} variant="borderless">
 						<Statistic
-							title="المرفقات الكلية"
-							value={204}
+							value={data?.result?.documentAttachments}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<FolderOpenOutlined />}
 						/>
 					</Card>
 				</Col>
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='الكتب الصادرة' loading={isLoading} variant="borderless">
 						<Statistic
-							title="الكتب الصادرة"
-							value={6}
+							value={data?.result?.outgoingDocuments}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<BookOutlined />}
 						/>
 					</Card>
 				</Col>
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='الكتب الواردة' loading={isLoading} variant="borderless">
 						<Statistic
-							title="الكتب الواردة"
-							value={102}
+							value={data?.result?.incomingDocuments}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<BookOutlined />}
 						/>
@@ -52,41 +57,37 @@ export const Statistics = () => {
 				</Col>
 			</Row>
 			<Row gutter={16}>
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='المؤرشفة هذا اليوم' loading={isLoading} variant="borderless">
 						<Statistic
-							title="المؤرشفة هذا اليوم"
-							value={0}
+							value={data?.result?.todayDocuments}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<InboxOutlined />}
 						/>
 					</Card>
 				</Col>
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='المؤرشفة هذا الشهر' loading={isLoading} variant="borderless">
 						<Statistic
-							title="المؤرشفة هذا الشهر"
-							value={0}
+							value={data?.result?.monthDocuments}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<InboxOutlined />}
 						/>
 					</Card>
 				</Col>
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='المؤرشفة هذه السنة' loading={isLoading} variant="borderless">
 						<Statistic
-							title="المؤرشفة هذه السنة"
-							value={0}
+							value={data?.result?.yearDocuments}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<InboxOutlined />}
 						/>
 					</Card>
 				</Col>
-				<Col span={6}>
-					<Card variant="borderless">
+				<Col style={{marginBottom: cardMargin}} span={cardWidth}>
+					<Card type='inner' title='الكتب المكتملة' loading={isLoading} variant="borderless">
 						<Statistic
-							title="الكتب المكتملة"
-							value={0}
+							value={data?.result?.finishedDouments}
 							valueStyle={{ color: '#0557e6' }}
 							prefix={<BookOutlined />}
 						/>

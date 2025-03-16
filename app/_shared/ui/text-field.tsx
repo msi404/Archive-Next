@@ -8,13 +8,15 @@ interface TextFieldProps {
 	name: string
 	type?: string
 	placeholder?: string
+	disabled?: boolean
 }
 
 export const TextField: FC<TextFieldProps> = ({
 	label,
 	name,
 	type = 'text',
-	placeholder
+	placeholder,
+	disabled
 }) => {
 	const [field, meta] = useField(name)
 	return (
@@ -22,7 +24,8 @@ export const TextField: FC<TextFieldProps> = ({
 			<Typography.Text>{label}</Typography.Text>
 			<Input
 				{...field}
-				type={type}
+				type={ type }
+				disabled={disabled}
 				status={meta.touched && meta.error ? 'error' : ''}
 				placeholder={meta.error || placeholder}
 			/>

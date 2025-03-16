@@ -4,8 +4,8 @@ import '@ant-design/v5-patch-for-react-19'
 import '../_shared/styles/globals.css'
 
 export const metadata: Metadata = {
-	title: 'برنامج المراقب',
-	description: 'برنامج المراقب الخاص بادارة العملية الانتخابية.'
+	title: 'الارشفة الالكترونية',
+	description: 'نظام الارشفة الالكترونة من شركة تطوير'
 }
 
 export default function RootLayout({

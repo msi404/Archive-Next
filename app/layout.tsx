@@ -16,7 +16,7 @@ const noto = Noto_Kufi_Arabic({
 
 const APP_NAME = 'Archive System'
 const APP_DEFAULT_TITLE = 'Archive System'
-const APP_TITLE_TEMPLATE = '%s - Archive Election System'
+const APP_TITLE_TEMPLATE = '%s - Archive System'
 const APP_DESCRIPTION = 'Archive System'
 
 export const metadata: Metadata = {
