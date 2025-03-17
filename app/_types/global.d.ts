@@ -21,6 +21,6 @@ declare global
 	type TableProps =  {
 		dataSource: DataType[]
 		columns: TableColumnsType<DataType>
-		loading: boolean
+		loading: boolean,
 	 }
 }

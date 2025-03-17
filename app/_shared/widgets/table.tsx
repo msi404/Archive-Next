@@ -10,10 +10,11 @@ import {
 } from '@/app/_shared/lib/features/paginationSlice'
 import { LoadingOutlined } from '@ant-design/icons'
 import { createStyles } from 'antd-style'
-import { Table as AntTable } from 'antd'
+import {EditableProTable} from '@ant-design/pro-components'
 import {EditableCell} from '@/app/_shared/widgets/editable-cell'
+import {tatweerApi} from '@/app/_shared/lib/features/apiSlice'
 
-export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading } ) =>
+export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading} ) =>
 {
 	const dispatch = useDispatch()
 	const currentPage = useSelector(selectCurrentPage)
@@ -48,7 +49,7 @@ export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading } 
 	})
 	const { styles } = useStyle()
 	return (
-		<AntTable<DataType>
+		<EditableProTable<DataType>
 			bordered
 			className={ styles.customTable }
 			components={ {
