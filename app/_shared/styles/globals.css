@@ -35,6 +35,6 @@ body {
 }
 
 .ant-table-cell {
-  min-width: 200px !important; /* Change the value as needed */
+  min-width: 200px !important; 
   white-space: nowrap !important;
 }

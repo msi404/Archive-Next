@@ -53,7 +53,8 @@ export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading } 
 			className={ styles.customTable }
 			components={ {
 				body: {cell: EditableCell}
-			}}
+			} }
+			showHeader={dataSource?.length > 0}
 			scroll={ { x: 'max-content',  y: 50 * 9} }
 			rowKey='id'
 			columns={ columns }
