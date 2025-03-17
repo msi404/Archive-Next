@@ -22,5 +22,7 @@ declare global
 		dataSource: DataType[]
 		columns: TableColumnsType<DataType>
 		loading: boolean,
+		request: any,
+		params: any
 	 }
 }

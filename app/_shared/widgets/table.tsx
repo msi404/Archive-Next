@@ -10,23 +10,27 @@ import {
 } from '@/app/_shared/lib/features/paginationSlice'
 import { LoadingOutlined } from '@ant-design/icons'
 import { createStyles } from 'antd-style'
-import {EditableProTable} from '@ant-design/pro-components'
-import {EditableCell} from '@/app/_shared/widgets/editable-cell'
-import {tatweerApi} from '@/app/_shared/lib/features/apiSlice'
+import { ProTable } from '@ant-design/pro-components'
+import { EditableCell } from '@/app/_shared/widgets/editable-cell'
 
-export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading} ) =>
-{
+export const EditableTable: FC<TableProps> = ({
+	dataSource,
+	columns,
+	loading,
+	request,
+	params
+}) => {
 	const dispatch = useDispatch()
 	const currentPage = useSelector(selectCurrentPage)
 	const pageSize = useSelector(selectPageSize)
-	const pageTotal = useSelector( selectTotalPages )
+	const pageTotal = useSelector(selectTotalPages)
 
-		// Handle Pagination & Page Size Change
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const onTableChange = (pagination: any) => {
-			dispatch(setCurrentPage(pagination.current)); // Update current page
-			dispatch(setPageSize(pagination.pageSize)); // Update page size
-		};
+	// Handle Pagination & Page Size Change
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const onTableChange = (pagination: any) => {
+		dispatch(setCurrentPage(pagination.current))
+		dispatch(setPageSize(pagination.pageSize))
+	}
 
 	const useStyle = createStyles(({ css, token }) => {
 		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -49,21 +53,29 @@ export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading} )
 	})
 	const { styles } = useStyle()
 	return (
-		<EditableProTable<DataType>
+		<ProTable<DataType>
 			bordered
-			className={ styles.customTable }
-			components={ {
-				body: {cell: EditableCell}
+			params={params}
+			className={styles.customTable}
+			components={{
+				body: { cell: EditableCell }
 			}}
-			scroll={ { x: 'max-content',  y: 50 * 9} }
-			rowKey='id'
+			scroll={{ x: 'max-content', y: 50 * 9 }}
+			rowKey="id"
+			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+			//@ts-expect-error
 			columns={ columns }
+			request={request}
 			rowClassName="editable-row"
-			dataSource={ dataSource }
-			pagination={ { current: currentPage, total: pageTotal * pageSize, pageSize } }
-			loading={ {
+			value={dataSource}
+			pagination={{
+				current: currentPage,
+				total: pageTotal * pageSize,
+				pageSize
+			}}
+			loading={{
 				spinning: loading,
-				indicator: <LoadingOutlined spin/>
+				indicator: <LoadingOutlined spin />
 			}}
 			onChange={onTableChange}
 		/>
