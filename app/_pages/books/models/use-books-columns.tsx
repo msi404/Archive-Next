@@ -43,7 +43,7 @@ export const useBooksColumns = () => {
 	}
 
 	const remove = async (id: string) => {
-		deleteDocumentById( { id } )
+		deleteDocumentById({ id })
 		refetch()
 		message.success('.تم حذف الكتاب بنجاح')
 	}
@@ -53,7 +53,7 @@ export const useBooksColumns = () => {
 			const row = (await form.validateFields()) as DataType
 			// @ts-expect-error
 			await updateDocumentById({ id, updateDocument: row })
-			setEditingKey( '' )
+			setEditingKey('')
 			refetch()
 			message.success('تم انشاء كتاب بنجاح.')
 		} catch (errInfo) {
@@ -229,8 +229,6 @@ export const useBooksColumns = () => {
 							<Space style={{ width: 140 }}>
 								<Popconfirm
 									title="هل انت متأكد من الحذف؟"
-									cancelText="الغاء"
-									okText="نعم"
 									onConfirm={() => remove(record.id)}
 								>
 									<Typography.Link disabled={editingKey !== ''}>
@@ -252,8 +250,6 @@ export const useBooksColumns = () => {
 						<Space style={{ width: 100 }}>
 							<Popconfirm
 								title="هل انت متأكد من من الالغاء؟"
-								cancelText="الغاء"
-								okText="نعم"
 								onConfirm={cancel}
 							>
 								<Typography.Link>الغاء</Typography.Link>
