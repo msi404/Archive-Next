@@ -9,6 +9,7 @@ import {
 	setPageSize
 } from '@/app/_shared/lib/features/paginationSlice'
 import { LoadingOutlined } from '@ant-design/icons'
+import {EditableProTable} from '@ant-design/pro-components'
 import { createStyles } from 'antd-style'
 import { Table as AntTable } from 'antd'
 import {EditableCell} from '@/app/_shared/widgets/editable-cell'
@@ -20,11 +21,10 @@ export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading } 
 	const pageSize = useSelector(selectPageSize)
 	const pageTotal = useSelector( selectTotalPages )
 
-		// Handle Pagination & Page Size Change
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const onTableChange = (pagination: any) => {
-			dispatch(setCurrentPage(pagination.current)); // Update current page
-			dispatch(setPageSize(pagination.pageSize)); // Update page size
+			dispatch(setCurrentPage(pagination.current));
+			dispatch(setPageSize(pagination.pageSize));
 		};
 
 	const useStyle = createStyles(({ css, token }) => {
@@ -48,13 +48,13 @@ export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading } 
 	})
 	const { styles } = useStyle()
 	return (
-		<AntTable<DataType>
+		<EditableProTable<DataType>
 			bordered
 			className={ styles.customTable }
 			components={ {
 				body: {cell: EditableCell}
 			} }
-			showHeader={dataSource?.length > 0}
+			showHeader={dataSource?.length > 0 ? false : true}
 			scroll={ { x: 'max-content',  y: 50 * 9} }
 			rowKey='id'
 			columns={ columns }

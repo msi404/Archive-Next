@@ -22,7 +22,7 @@ export const AllBooksTable = () => {
 	const { tableColumns, form } = useBooksColumns()
 
 	useEffect(() => {
-		if (!isLoading) {
+		if (!isLoading && data && data.count !== undefined) {
 			dispatch(setTotalPages(Math.ceil(data!.count! / pageSize)))
 		}
 	}, [data, dispatch, isLoading, pageSize])
