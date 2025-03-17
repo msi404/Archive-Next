@@ -16,7 +16,7 @@ export const Show: FC<{
 		| number
 		| ReactElement<unknown, string | JSXElementConstructor<any>>
 		| undefined
-	fallback?: JSX.Element | string | null
+	fallback?: JSX.Element | string | null | ReactNode
 }> = ({ children, when, fallback }) => {
 	return (
 		<Fragment>

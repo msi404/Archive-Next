@@ -1,1 +1,1 @@
-export {BooksTable} from '@/app/_pages/books/widgets/books-table'
+export {AllBooksTable} from '@/app/_pages/books/widgets/all-books-table'

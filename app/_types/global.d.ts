@@ -12,8 +12,8 @@ declare global
 	}
 
 	type DataType = 
-	{
-		key: React.Key
+		{
+		key: string
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		[key: string]: any;
 	 }
@@ -21,5 +21,6 @@ declare global
 	type TableProps =  {
 		dataSource: DataType[]
 		columns: TableColumnsType<DataType>
+		loading: boolean
 	 }
 }

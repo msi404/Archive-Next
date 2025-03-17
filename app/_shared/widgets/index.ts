@@ -1,1 +1,1 @@
-export {Table} from '@/app/_shared/widgets/table'
+export {EditableTable} from '@/app/_shared/widgets/table'

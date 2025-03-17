@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Segmented, Flex } from 'antd'
 import { Switch, Match } from '@/app/_shared/ui'
-import { BooksTable } from '@/app/_pages/books/widgets'
+import {AllBooksTable } from '@/app/_pages/books/widgets'
 
 export const BooksPage = () => {
 	const [selectedTab, setSelectedTab] = useState('الكل')
@@ -25,13 +25,13 @@ export const BooksPage = () => {
 				>
 					<Switch>
 						<Match when={selectedTab === 'الكل'}>
-							<BooksTable />
+							<AllBooksTable />
 						</Match>
 						<Match when={selectedTab === 'الصادرة'}>
-							<BooksTable />
+							<AllBooksTable />
 						</Match>
 						<Match when={selectedTab === 'الواردة'}>
-							<BooksTable />
+							<AllBooksTable />
 						</Match>
 					</Switch>
 				</motion.div>

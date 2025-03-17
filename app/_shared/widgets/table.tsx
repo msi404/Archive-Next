@@ -1,10 +1,32 @@
 'use client'
-import {type FC} from 'react'
+import { type FC } from 'react'
+import { useSelector, useDispatch } from 'react-redux'
+import {
+	selectCurrentPage,
+	selectPageSize,
+	selectTotalPages,
+	setCurrentPage,
+	setPageSize
+} from '@/app/_shared/lib/features/paginationSlice'
+import { LoadingOutlined } from '@ant-design/icons'
 import { createStyles } from 'antd-style'
 import { Table as AntTable } from 'antd'
+import {EditableCell} from '@/app/_shared/widgets/editable-cell'
 
-export const Table: FC<TableProps> = ({dataSource, columns}) =>
+export const EditableTable: FC<TableProps> = ( { dataSource, columns, loading } ) =>
 {
+	const dispatch = useDispatch()
+	const currentPage = useSelector(selectCurrentPage)
+	const pageSize = useSelector(selectPageSize)
+	const pageTotal = useSelector( selectTotalPages )
+
+		// Handle Pagination & Page Size Change
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const onTableChange = (pagination: any) => {
+			dispatch(setCurrentPage(pagination.current)); // Update current page
+			dispatch(setPageSize(pagination.pageSize)); // Update page size
+		};
+
 	const useStyle = createStyles(({ css, token }) => {
 		// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 		//@ts-expect-error
@@ -28,10 +50,21 @@ export const Table: FC<TableProps> = ({dataSource, columns}) =>
 	return (
 		<AntTable<DataType>
 			bordered
-			className={styles.customTable}
-			scroll={{ x: 'max-content' }}
-			columns={columns}
-			dataSource={dataSource}
+			className={ styles.customTable }
+			components={ {
+				body: {cell: EditableCell}
+			}}
+			scroll={ { x: 'max-content',  y: 50 * 9} }
+			rowKey='id'
+			columns={ columns }
+			rowClassName="editable-row"
+			dataSource={ dataSource }
+			pagination={ { current: currentPage, total: pageTotal * pageSize, pageSize } }
+			loading={ {
+				spinning: loading,
+				indicator: <LoadingOutlined spin/>
+			}}
+			onChange={onTableChange}
 		/>
 	)
 }

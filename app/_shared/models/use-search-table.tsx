@@ -83,7 +83,7 @@ export const useSearchTable = (columns: TableColumnType<DataType>[]) =>
 		),
 		filterIcon: (filtered: boolean) => (
 		  <SearchOutlined style={{ color: filtered ? '#1677ff' : undefined, fontSize: '20px'}} />
-		),
+		),	 
 		onFilter: (value, record) =>
 		  record[dataIndex]
 			 .toString()

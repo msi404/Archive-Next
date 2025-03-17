@@ -26,3 +26,15 @@ body {
   color: var(--foreground);
   font-family: var(--font-inter);
 }
+
+.custom-cell {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  min-width: 100px !important;
+}
+
+.ant-table-cell {
+  min-width: 200px !important; /* Change the value as needed */
+  white-space: nowrap !important;
+}
