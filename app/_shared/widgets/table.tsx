@@ -1,5 +1,5 @@
 'use client'
-import { type FC } from 'react'
+import { type FC, Fragment } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import {
 	selectCurrentPage,
@@ -25,7 +25,6 @@ export const EditableTable: FC<TableProps> = ({
 	const pageSize = useSelector(selectPageSize)
 	const pageTotal = useSelector(selectTotalPages)
 
-	// Handle Pagination & Page Size Change
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const onTableChange = (pagination: any) => {
 		dispatch(setCurrentPage(pagination.current))
@@ -53,31 +52,35 @@ export const EditableTable: FC<TableProps> = ({
 	})
 	const { styles } = useStyle()
 	return (
-		<ProTable<DataType>
-			bordered
-			params={params}
-			className={styles.customTable}
-			components={{
-				body: { cell: EditableCell }
-			}}
-			scroll={{ x: 'max-content', y: 50 * 9 }}
-			rowKey="id"
-			// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-			//@ts-expect-error
-			columns={ columns }
-			request={request}
-			rowClassName="editable-row"
-			value={dataSource}
-			pagination={{
-				current: currentPage,
-				total: pageTotal * pageSize,
-				pageSize
-			}}
-			loading={{
-				spinning: loading,
-				indicator: <LoadingOutlined spin />
-			}}
-			onChange={onTableChange}
-		/>
+		<Fragment>
+			<ProTable<DataType>
+				bordered
+				params={ params }
+				request={request}
+				className={styles.customTable}
+				components={{
+					body: { cell: EditableCell }
+				}}
+				showHeader={dataSource?.length > 0}
+				scroll={{ x: 'max-content', y: 50 * 9 }}
+				rowKey="id"
+				defaultSize='large'
+				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+				//@ts-expect-error
+				columns={columns}
+				rowClassName="editable-row"
+				dataSource={dataSource}
+				pagination={{
+					current: currentPage,
+					total: pageTotal * pageSize,
+					pageSize
+				}}
+				loading={{
+					spinning: loading,
+					indicator: <LoadingOutlined spin />
+				}}
+				onChange={ onTableChange }
+			/>
+		</Fragment>
 	)
 }
