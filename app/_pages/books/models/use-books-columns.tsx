@@ -55,7 +55,7 @@ export const useBooksColumns = () => {
 			await updateDocumentById({ id, updateDocument: row })
 			setEditingKey('')
 			refetch()
-			message.success('تم انشاء كتاب بنجاح.')
+			message.success('تم تعديل كتاب بنجاح.')
 		} catch (errInfo) {
 			console.log('Validate Failed:', errInfo)
 		}
@@ -68,7 +68,7 @@ export const useBooksColumns = () => {
 			dataIndex: 'titleName',
 			width: 100,
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a?.name?.localeCompare(b?.name || ''),
+			sorter: (a: any, b: any) => a?.titleName?.localeCompare(b?.titleName),
 			searchable: true,
 			editable: true,
 			render: (text: string | null) => (
@@ -82,7 +82,7 @@ export const useBooksColumns = () => {
 			dataIndex: 'bookKind',
 			key: 'bookKind',
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.bookKind?.localeCompare(b?.bookKind),
 			searchable: true,
 			editable: true
 		},
@@ -94,7 +94,7 @@ export const useBooksColumns = () => {
 			editable: true,
 			render: (type: number) => (
 				<Space style={{ width: 100 }}>
-					<Show when={type === 1} fallback={<h1>وارد</h1>}>
+					<Show when={type === 0} fallback={<h1>وارد</h1>}>
 						<h1>صادر</h1>
 					</Show>
 				</Space>
@@ -103,16 +103,14 @@ export const useBooksColumns = () => {
 		{
 			// fix
 			title: 'من / الى',
-			dataIndex: 'destination',
+			dataIndex: 'destinationName',
 			key: '3',
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a?.name?.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.destinationName?.localeCompare(b?.destinationName),
 			editable: true,
-			// searchable: true
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			render: (text: any) => (
+			render: (text: string | null) => (
 				<Space style={{ width: 100 }}>
-					<h1>{text?.name}</h1>
+					<h1>{text}</h1>
 				</Space>
 			)
 		},
@@ -120,7 +118,7 @@ export const useBooksColumns = () => {
 			title: 'الشخص المعني',
 			dataIndex: 'concernedPerson',
 			key: '4', // eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a?.name?.localeCompare(b?.name),
+			sorter: (a: any, b: any) => a?.concernedPerson?.localeCompare(b?.concernedPerson),
 			editable: true,
 			searchable: true
 		},
@@ -128,7 +126,7 @@ export const useBooksColumns = () => {
 			title: 'المعرف',
 			dataIndex: 'referencePerson',
 			key: '5', // eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.referencePerson?.localeCompare(b?.referencePerson),
 			searchable: true,
 			editable: true
 		},
@@ -138,18 +136,18 @@ export const useBooksColumns = () => {
 			key: '6',
 			width: 200,
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.point?.localeCompare(b?.point),
 			searchable: true,
 			editable: true
 		},
 		{
 			title: 'المرفقات',
 			dataIndex: 'documentAttachmentsCount',
-			with: 300,
-			key: '7', // eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			width: 300,
+			key: '7',
 			searchable: true,
-			className: 'custom-cell',
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			sorter: (a: any, b: any) => a?.documentAttachmentsCount - b?.documentAttachmentsCount,
 			editable: true
 		},
 		{
@@ -158,7 +156,7 @@ export const useBooksColumns = () => {
 			key: '8',
 			with: 200,
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.internalIncoming?.localeCompare(b?.internalIncoming),
 			searchable: true
 		},
 		{
@@ -167,7 +165,7 @@ export const useBooksColumns = () => {
 			key: '9',
 			with: 250,
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.internalIncomingDate?.localeCompare(b?.internalIncomingDate),
 			searchable: true,
 			editable: true
 		},
@@ -176,7 +174,7 @@ export const useBooksColumns = () => {
 			dataIndex: 'number',
 			key: '10',
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.number?.localeCompare(b?.number),
 			searchable: true,
 			editable: true
 		},
@@ -185,7 +183,7 @@ export const useBooksColumns = () => {
 			dataIndex: 'date',
 			key: '11',
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.date?.localeCompare(b?.date),
 			searchable: true,
 			editable: true
 		},
@@ -194,7 +192,7 @@ export const useBooksColumns = () => {
 			dataIndex: 'created',
 			key: '12',
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
+			sorter: (a: any, b: any) => a?.created?.localeCompare(b?.created),
 			searchable: true,
 			editable: true
 		},
@@ -203,8 +201,7 @@ export const useBooksColumns = () => {
 			dataIndex: 'user',
 			key: '13',
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			sorter: (a: any, b: any) => a.name.localeCompare(b.name),
-			// searchable: true,
+			sorter: (a: any, b: any) => a?.user?.name.localeCompare(b?.user?.name),
 			editable: true,
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			render: (text: any) => (

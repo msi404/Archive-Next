@@ -16,7 +16,8 @@ export const AllBooksTable = () => {
 	const dispatch = useDispatch()
 	const currentPage = useSelector(selectCurrentPage)
 	const pageSize = useSelector(selectPageSize)
-	const totalPages = useSelector(selectTotalPages)
+	const totalPages = useSelector( selectTotalPages )
+
 	const [fetch, { data, isSuccess: lazyIsSuccess, isFetching, isLoading }] =
 		useLazyGetApiDocumentQuery()
 

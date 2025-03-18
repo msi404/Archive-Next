@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import {type ReactElement} from 'react'
 import type { TableColumnsType } from 'antd'
 
 declare global
@@ -23,6 +24,8 @@ declare global
 		columns: TableColumnsType<DataType>
 		loading: boolean,
 		request: any,
-		params: any
+		params: any,
+		Modal?: ReactElement,
+		Action?: ReactElement
 	 }
 }

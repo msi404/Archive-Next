@@ -12,13 +12,16 @@ import { LoadingOutlined } from '@ant-design/icons'
 import { createStyles } from 'antd-style'
 import { ProTable } from '@ant-design/pro-components'
 import { EditableCell } from '@/app/_shared/widgets/editable-cell'
+import { Dynamic } from '@/app/_shared/ui'
 
 export const EditableTable: FC<TableProps> = ({
 	dataSource,
 	columns,
 	loading,
 	request,
-	params
+	params,
+	Modal,
+	Action
 }) => {
 	const dispatch = useDispatch()
 	const currentPage = useSelector(selectCurrentPage)
@@ -53,8 +56,10 @@ export const EditableTable: FC<TableProps> = ({
 	const { styles } = useStyle()
 	return (
 		<Fragment>
+			<Dynamic component={Modal}/>
 			<ProTable<DataType>
 				bordered
+				cardBordered
 				params={ params }
 				request={request}
 				className={styles.customTable}
@@ -65,6 +70,16 @@ export const EditableTable: FC<TableProps> = ({
 				scroll={{ x: 'max-content', y: 50 * 9 }}
 				rowKey="id"
 				defaultSize='large'
+				columnsState={ {
+					persistenceKey: 'pro-table',
+					persistenceType: 'localStorage',
+				} }
+				search={ {
+					labelWidth: 'auto'
+				} }
+				toolBarRender={ () => [
+					<Dynamic key='action' component={Action}/>,
+				]}
 				// eslint-disable-next-line @typescript-eslint/ban-ts-comment
 				//@ts-expect-error
 				columns={columns}
