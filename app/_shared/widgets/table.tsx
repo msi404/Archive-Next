@@ -9,7 +9,6 @@ import {
 	setPageSize
 } from '@/app/_shared/lib/features/paginationSlice'
 import { LoadingOutlined } from '@ant-design/icons'
-import {EditableProTable} from '@ant-design/pro-components'
 import { createStyles } from 'antd-style'
 import { ProTable } from '@ant-design/pro-components'
 import { EditableCell } from '@/app/_shared/widgets/editable-cell'

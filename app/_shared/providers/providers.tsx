@@ -2,9 +2,8 @@
 import { type ReactNode, type FC } from 'react'
 import { Provider } from 'react-redux'
 import { AntdRegistry } from '@ant-design/nextjs-registry'
-import arEG from 'antd/lib/locale/ar_EG'; // Import English Locale
+import arEG from 'antd/lib/locale/ar_EG';
 import { ConfigProvider, App } from 'antd'
-import enUS from 'antd/es/locale/en_US'
 import { DirectionProvider } from '@radix-ui/react-direction'
 import { AbilityProvider } from '@/app/_shared/providers/ability-provider'
 import { store } from '@/app/_shared/lib/store'
