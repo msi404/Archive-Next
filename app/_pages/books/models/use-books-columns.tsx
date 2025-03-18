@@ -288,6 +288,6 @@ export const useBooksColumns = () => {
 
 	return {
 		form,
-		tableColumns
+		tableColumns,
 	}
 }
